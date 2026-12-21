@@ -2,7 +2,10 @@ import json
 from pathlib import Path
 
 OBLIGATORY_ITEMS = {"element_type" : "linear_element",
-                    "subdomains": None}
+                    "element_shape" : "rectangular",
+                    "elements": 20,
+                    "subdomains": None,
+                    "material_k": None,}
 
 
 def read_file(target_path_string: str) -> dict:
@@ -39,7 +42,8 @@ def save_file(solution_data: list[float], save_path_string: str) -> None:
 
     Parameters:
     - solution_data : List containing the solution data
-    - save_path_str : 
+    - save_path_str : Path to the file the data is suppose to be saved in,
+      if it does not exist, it will be created
     """
 
     save_path = Path(save_path_string)
@@ -48,12 +52,3 @@ def save_file(solution_data: list[float], save_path_string: str) -> None:
     solution_dict = {"data": solution_data}
     with open(save_path, "w", encoding="utf-8") as save_file:
         json.dump(solution_dict, save_file, indent=2)
-
-
-
-    
-
-
-
-
-    
